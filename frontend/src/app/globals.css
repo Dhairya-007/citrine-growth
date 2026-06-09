@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ---- Light theme = Lovable (navy + gold on near-white) ---- */
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 227 42% 18%;
+    --card: 0 0% 100%;
+    --card-foreground: 227 42% 18%;
+    --muted: 222 38% 95%;
+    --muted-foreground: 224 18% 43%;
+    --border: 222 30% 91%;
+    --surface: 221 40% 96%;
+    --gold: 46 69% 47%;
+    --gold-foreground: 227 42% 18%;
+    --ink: 223 52% 16%;
+    --ink-foreground: 220 33% 98%;
+  }
+
+  /* ---- Dark theme = Citrine (gold on ink) ---- */
+  .dark {
+    --background: 222 41% 7%;
+    --foreground: 217 38% 93%;
+    --card: 222 38% 11%;
+    --card-foreground: 210 40% 98%;
+    --muted: 222 33% 15%;
+    --muted-foreground: 215 20% 65%;
+    --border: 216 30% 22%;
+    --surface: 223 38% 13%;
+    --gold: 42 81% 56%;
+    --gold-foreground: 222 41% 7%;
+    --ink: 222 41% 7%;
+    --ink-foreground: 217 38% 93%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-poppins), var(--font-inter), system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply btn bg-gold text-gold-foreground shadow-lg shadow-gold/20 hover:bg-gold/90 hover:shadow-gold/30;
+  }
+
+  .btn-ghost {
+    @apply btn border border-border text-foreground hover:border-gold hover:text-gold;
+  }
+
+  .card {
+    @apply rounded-2xl border border-border bg-card p-6 shadow-sm transition-colors;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-gold;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold text-foreground sm:text-4xl md:text-[2.75rem] md:leading-tight;
+  }
+
+  .gold-text {
+    background: linear-gradient(90deg, hsl(var(--gold)), hsl(46 75% 62%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Markdown content (blog detail) */
+.prose-citrine h2 {
+  @apply mt-10 mb-4 text-2xl font-bold text-foreground;
+}
+.prose-citrine h3 {
+  @apply mt-8 mb-3 text-xl font-semibold text-foreground;
+}
+.prose-citrine p {
+  @apply mb-4 leading-relaxed text-muted-foreground;
+}
+.prose-citrine ul,
+.prose-citrine ol {
+  @apply mb-4 ml-6 list-disc space-y-2 text-muted-foreground;
+}
+.prose-citrine ol {
+  @apply list-decimal;
+}
+.prose-citrine a {
+  @apply text-gold underline underline-offset-4 hover:opacity-80;
+}
+.prose-citrine blockquote {
+  @apply my-6 border-l-4 border-gold bg-surface px-5 py-3 italic text-muted-foreground;
+}
+.prose-citrine strong {
+  @apply font-semibold text-foreground;
+}
+
+/* Lovable-style hero gradient backdrop */
+.gradient-hero {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, hsl(var(--gold) / 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, hsl(var(--ink) / 0.12), transparent 60%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
